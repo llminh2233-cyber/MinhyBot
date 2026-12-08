@@ -11,7 +11,7 @@
     <!-- Tải Highlight.js để tô màu cú pháp code -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <!-- Font chữ Inter & Merriweather (tạo cảm giác văn chương ấm áp giống Claude) -->
+    <!-- Font chữ Inter, Lora & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        // Tông màu lấy cảm hứng từ Claude (Warm Alabaster & Deep Charcoal)
+                        // Bảng màu ấm áp sang trọng lấy cảm hứng từ Claude
                         claude: {
                             bgLight: '#F9F8F6',
                             sidebarLight: '#F2EFE9',
@@ -35,7 +35,7 @@
                             borderLight: '#E5E0D8',
                             textLight: '#2D2B28',
                             mutedLight: '#6E6A63',
-                            accent: '#D97757', // Cam đất đặc trưng
+                            accent: '#D97757',
                             accentHover: '#C26344',
 
                             bgDark: '#1E1D1B',
@@ -68,7 +68,7 @@
             background: rgba(154, 149, 140, 0.5);
         }
 
-        /* Định dạng nội dung Markdown trong tin nhắn AI */
+        /* Định dạng nội dung Markdown trong tin nhắn của MinhBot */
         .prose-minhbot p {
             margin-bottom: 0.85em;
             line-height: 1.65;
@@ -117,7 +117,7 @@
             color: #E8967A;
         }
 
-        /* Code block wrapper */
+        /* Khối code có thanh tiêu đề và nút sao chép */
         .code-block-wrapper {
             margin: 1em 0;
             border-radius: 12px;
@@ -165,7 +165,6 @@
         <!-- Header Sidebar -->
         <div class="p-4 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <!-- Logo MinhBot SVG -->
                 <div class="w-8 h-8 rounded-xl bg-claude-accent flex items-center justify-center text-white shadow-xs">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
@@ -173,7 +172,6 @@
                 </div>
                 <span class="font-serif font-semibold text-lg tracking-tight">MinhBot</span>
             </div>
-            <!-- Nút đóng sidebar trên mobile -->
             <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg text-claude-mutedLight dark:text-claude-mutedDark hover:bg-black/5 dark:hover:bg-white/5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
@@ -194,10 +192,10 @@
             Gần đây
         </div>
         <div id="chatHistoryList" class="flex-1 overflow-y-auto px-3 space-y-1">
-            <!-- Các mục lịch sử chat sẽ được render bằng JS -->
+            <!-- Các mục lịch sử chat được render bằng JavaScript -->
         </div>
 
-        <!-- Footer Sidebar: Cài đặt & Giao diện -->
+        <!-- Footer Sidebar: Cấu hình & Chuyển đổi giao diện Sáng/Tối -->
         <div class="p-3 border-t border-claude-borderLight dark:border-claude-borderDark space-y-1">
             <button onclick="openSettingsModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-claude-mutedLight dark:text-claude-mutedDark hover:bg-black/5 dark:hover:bg-white/5 hover:text-claude-textLight dark:hover:text-claude-textDark transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -237,7 +235,7 @@
         <!-- Khu vực hiển thị tin nhắn -->
         <div id="messagesContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 scroll-smooth">
             <div id="chatContent" class="max-w-3xl mx-auto space-y-6 pb-4">
-                <!-- Màn hình chào mừng ban đầu (ẩn khi có tin nhắn) -->
+                <!-- Màn hình chào mừng ban đầu -->
                 <div id="welcomeScreen" class="py-10 sm:py-16 flex flex-col items-center text-center space-y-6">
                     <div class="w-14 h-14 rounded-2xl bg-claude-accent/15 text-claude-accent flex items-center justify-center shadow-xs">
                         <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -272,12 +270,12 @@
                     </div>
                 </div>
 
-                <!-- Danh sách bong bóng tin nhắn sẽ được chèn vào đây -->
+                <!-- Danh sách tin nhắn -->
                 <div id="messagesList" class="space-y-6"></div>
             </div>
         </div>
 
-        <!-- Khu vực Nhập liệu (Bottom Input Box) -->
+        <!-- Khu vực Nhập liệu -->
         <div class="px-4 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-claude-bgLight via-claude-bgLight to-transparent dark:from-claude-bgDark dark:via-claude-bgDark">
             <div class="max-w-3xl mx-auto">
                 <div class="relative rounded-2xl bg-claude-cardLight dark:bg-claude-cardDark border border-claude-borderLight dark:border-claude-borderDark focus-within:border-claude-accent dark:focus-within:border-claude-accent shadow-sm transition-all">
@@ -290,7 +288,6 @@
                         onkeydown="handleKeyDown(event)"
                     ></textarea>
 
-                    <!-- Nút Gửi tin nhắn -->
                     <button
                         id="sendBtn"
                         onclick="sendMessage()"
@@ -308,7 +305,7 @@
         </div>
     </main>
 
-    <!-- MODAL CÀI ĐẶT (API KEY & SYSTEM PROMPT) -->
+    <!-- MODAL CÀI ĐẶT (API KEY & TÍNH CÁCH) -->
     <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
         <div class="w-full max-w-md rounded-2xl bg-claude-cardLight dark:bg-claude-cardDark border border-claude-borderLight dark:border-claude-borderDark p-6 shadow-xl space-y-5">
             <div class="flex items-center justify-between">
@@ -321,11 +318,11 @@
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-medium uppercase tracking-wider text-claude-mutedLight dark:text-claude-mutedDark mb-1.5">
-                        Gemini API Key (Tùy chọn nếu chạy ngoài Canvas)
+                        Gemini API Key (Đã cấu hình sẵn, có thể ghi đè)
                     </label>
-                    <input type="password" id="apiKeyInput" placeholder="Để trống nếu đang chạy trực tiếp tại đây..." class="w-full px-3.5 py-2.5 rounded-xl bg-claude-bgLight dark:bg-claude-bgDark border border-claude-borderLight dark:border-claude-borderDark text-sm focus:outline-none focus:border-claude-accent">
+                    <input type="password" id="apiKeyInput" placeholder="Nhập API Key khác nếu muốn thay thế..." class="w-full px-3.5 py-2.5 rounded-xl bg-claude-bgLight dark:bg-claude-bgDark border border-claude-borderLight dark:border-claude-borderDark text-sm focus:outline-none focus:border-claude-accent">
                     <p class="text-[11px] text-claude-mutedLight dark:text-claude-mutedDark mt-1">
-                        Nếu tải file HTML này về máy tính riêng, bạn có thể lấy API Key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" class="text-claude-accent underline">Google AI Studio</a>.
+                        Để trống nếu muốn tiếp tục dùng API Key mặc định đã cấu hình sẵn. Bạn cũng có thể lấy key tại <a href="https://aistudio.google.com/apikey" target="_blank" class="text-claude-accent underline">Google AI Studio</a>.
                     </p>
                 </div>
 
@@ -348,7 +345,7 @@
         </div>
     </div>
 
-    <!-- THÔNG BÁO TOAST (Thay thế alert()) -->
+    <!-- THÔNG BÁO TOAST -->
     <div id="toastNotification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-claude-textLight dark:bg-claude-textDark text-claude-bgLight dark:text-claude-bgDark text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
         Thông báo
     </div>
@@ -358,11 +355,12 @@
         // 1. KHỞI TẠO TRẠNG THÁI & CẤU HÌNH MẶC ĐỊNH
         // =========================================================================
         const DEFAULT_SYSTEM_PROMPT = "Bạn là MinhBot, một trợ lý AI thông minh, thân thiện, tinh tế và sâu sắc. Bạn luôn trả lời bằng tiếng Việt tự nhiên, rõ ràng, mạch lạc và hữu ích. Khi viết code, hãy giải thích ngắn gọn và trình bày sạch sẽ.";
+        const DEFAULT_API_KEY = "AQ.Ab8RN6J9oli6BDSUvfecgvhp0dPaybmOC0ZUkoQlOUttkv9vFg";
 
         let state = {
-            chats: [], // Mảng chứa các cuộc trò chuyện { id, title, messages: [{ role, text }], updatedAt }
+            chats: [],
             currentChatId: null,
-            apiKey: "", // Để trống để môi trường Canvas tự cấp key runtime; người dùng có thể nhập key riêng nếu chạy local
+            apiKey: DEFAULT_API_KEY,
             systemPrompt: DEFAULT_SYSTEM_PROMPT,
             isGenerating: false,
             theme: 'light'
@@ -371,7 +369,6 @@
         // Cấu hình thư viện Marked.js để render Markdown + nút Copy cho khối code
         const renderer = new marked.Renderer();
         renderer.code = function(codeObj) {
-            // Hỗ trợ cả phiên bản marked mới (object) và cũ (string)
             const codeText = typeof codeObj === 'object' ? codeObj.text : codeObj;
             const lang = (typeof codeObj === 'object' ? codeObj.lang : arguments[1]) || 'code';
 
@@ -420,14 +417,12 @@
                 renderMessages();
             }
 
-            // Theo dõi thay đổi ô nhập liệu để bật/tắt nút gửi
             const userInput = document.getElementById('userInput');
             userInput.addEventListener('input', () => {
                 document.getElementById('sendBtn').disabled = userInput.value.trim() === '' || state.isGenerating;
             });
         });
 
-        // Lời chào thay đổi linh hoạt theo buổi trong ngày
         function updateGreetingByTime() {
             const hour = new Date().getHours();
             let greeting = "Xin chào, tôi là MinhBot";
@@ -461,7 +456,7 @@
                     const parsed = JSON.parse(saved);
                     state.chats = parsed.chats || [];
                     state.currentChatId = parsed.currentChatId || null;
-                    state.apiKey = parsed.apiKey || "";
+                    state.apiKey = (parsed.apiKey && parsed.apiKey.trim()) ? parsed.apiKey.trim() : DEFAULT_API_KEY;
                     state.systemPrompt = parsed.systemPrompt || DEFAULT_SYSTEM_PROMPT;
                     state.theme = parsed.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 }
@@ -476,7 +471,6 @@
         function createNewChat(closeMobileSidebar = true) {
             if (state.isGenerating) return;
 
-            // Nếu đoạn chat hiện tại đang trống thì không cần tạo thêm
             const current = getCurrentChat();
             if (current && current.messages.length === 0) {
                 if (closeMobileSidebar && window.innerWidth < 768) toggleSidebar(false);
@@ -587,7 +581,6 @@
             const wrapper = document.createElement('div');
 
             if (role === 'user') {
-                // Bong bóng tin nhắn người dùng (bên phải, nền ấm nhẹ)
                 wrapper.className = "flex justify-end";
                 wrapper.innerHTML = `
                     <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl rounded-br-sm bg-claude-sidebarLight dark:bg-claude-cardDark border border-claude-borderLight/80 dark:border-claude-borderDark text-sm sm:text-base whitespace-pre-wrap leading-relaxed shadow-2xs">
@@ -595,7 +588,6 @@
                     </div>
                 `;
             } else {
-                // Tin nhắn phản hồi của MinhBot (bên trái, có avatar sao đặc trưng)
                 wrapper.className = "flex items-start gap-3.5";
                 const formattedHtml = marked.parse(text);
                 wrapper.innerHTML = `
@@ -662,21 +654,17 @@
             const chat = getCurrentChat();
             if (!chat) return;
 
-            // Ẩn màn hình chào mừng nếu là tin nhắn đầu tiên
             document.getElementById('welcomeScreen').classList.add('hidden');
 
-            // Đặt tiêu đề cuộc trò chuyện theo tin nhắn đầu tiên
             if (chat.messages.length === 0) {
                 chat.title = text.length > 36 ? text.substring(0, 36) + '...' : text;
                 document.getElementById('currentChatTitle').textContent = chat.title;
             }
 
-            // Lưu và hiển thị tin nhắn của người dùng
             chat.messages.push({ role: 'user', text: text });
             chat.updatedAt = Date.now();
             appendMessageElement('user', text);
 
-            // Reset ô nhập liệu
             inputEl.value = '';
             inputEl.style.height = 'auto';
             state.isGenerating = true;
@@ -685,7 +673,6 @@
             showThinkingIndicator();
 
             try {
-                // Chuẩn bị lịch sử hội thoại theo định dạng của Gemini API
                 const contents = chat.messages.map(m => ({
                     role: m.role === 'user' ? 'user' : 'model',
                     parts: [{ text: m.text }]
@@ -700,7 +687,18 @@
                 saveStateToStorage();
             } catch (error) {
                 removeThinkingIndicator();
-                const errorMsg = `⚠️ **Xin lỗi, MinhBot gặp sự cố kết nối:** ${error.message}\n\n*Gợi ý: Nếu bạn đang mở file HTML này trực tiếp trên máy tính cá nhân, hãy nhấn vào mục **"Cấu hình API & Tính cách"** ở thanh bên trái để nhập Gemini API Key miễn phí của bạn.*`;
+                const isAqKeyError = state.apiKey.startsWith("AQ.") &&
+                    (error.message.toLowerCase().includes("api key") ||
+                     error.message.toLowerCase().includes("permission") ||
+                     error.message.toLowerCase().includes("unauthenticated") ||
+                     error.message.includes("400") ||
+                     error.message.includes("403"));
+
+                const extraGuidance = isAqKeyError
+                    ? `\n\n> **Lưu ý về khóa bắt đầu bằng \`AQ.\`:** Endpoint \`generativelanguage.googleapis.com\` thường yêu cầu Gemini API Key từ Google AI Studio (thường bắt đầu bằng \`AIzaSy...\`). Nếu khóa mặc định bị từ chối, hãy mở **"Cấu hình API & Tính cách"** ở thanh bên trái để dán API Key mới của bạn.`
+                    : `\n\n*Gợi ý: Bạn có thể kiểm tra lại API Key hoặc kết nối mạng trong mục **"Cấu hình API & Tính cách"** ở thanh bên trái.*`;
+
+                const errorMsg = `⚠️ **Xin lỗi, MinhBot gặp sự cố kết nối:** ${error.message}${extraGuidance}`;
                 appendMessageElement('model', errorMsg);
             } finally {
                 state.isGenerating = false;
@@ -709,10 +707,9 @@
             }
         }
 
-        // Gọi Gemini API với cơ chế tự động thử lại (Exponential Backoff)
         async function callGeminiWithRetry(contents, systemPrompt, customApiKey) {
-            const apiKey = customApiKey || ""; // Runtime tự chèn key khi để trống
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const apiKey = (customApiKey && customApiKey.trim()) ? customApiKey.trim() : DEFAULT_API_KEY;
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
 
             const payload = {
                 contents: contents,
@@ -735,8 +732,7 @@
                     if (!response.ok) {
                         const errData = await response.json().catch(() => ({}));
                         const errMsg = errData.error?.message || `Mã lỗi HTTP ${response.status}`;
-                        // Nếu lỗi 400/403 (sai API key), không cần retry mà báo luôn
-                        if (response.status === 400 || response.status === 403) {
+                        if (response.status === 400 || response.status === 401 || response.status === 403) {
                             throw new Error(errMsg);
                         }
                         throw new Error(errMsg);
@@ -750,7 +746,8 @@
                     return candidateText;
                 } catch (err) {
                     lastError = err;
-                    if (attempt < delays.length && !err.message.includes("API key")) {
+                    const nonRetriable = /api key|permission|unauthenticated|400|401|403/i.test(err.message);
+                    if (attempt < delays.length && !nonRetriable) {
                         await new Promise(resolve => setTimeout(resolve, delays[attempt]));
                     } else {
                         break;
@@ -788,7 +785,6 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        // Sao chép văn bản an toàn trong iFrame bằng execCommand
         function copyToClipboardSafe(text) {
             const tempTextarea = document.createElement('textarea');
             tempTextarea.value = text;
@@ -819,7 +815,6 @@
             showToast("Đã sao chép câu trả lời vào bộ nhớ tạm");
         }
 
-        // Chuyển đổi giao diện Sáng / Tối
         function toggleTheme() {
             state.theme = state.theme === 'light' ? 'dark' : 'light';
             applyTheme(state.theme);
@@ -838,7 +833,6 @@
             }
         }
 
-        // Đóng/mở Sidebar trên thiết bị di động
         function toggleSidebar(forceState) {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('mobileOverlay');
@@ -854,9 +848,8 @@
             }
         }
 
-        // Modal Cài đặt
         function openSettingsModal() {
-            document.getElementById('apiKeyInput').value = state.apiKey;
+            document.getElementById('apiKeyInput').value = state.apiKey === DEFAULT_API_KEY ? "" : state.apiKey;
             document.getElementById('systemPromptInput').value = state.systemPrompt;
             const modal = document.getElementById('settingsModal');
             modal.classList.remove('hidden');
@@ -870,7 +863,8 @@
         }
 
         function saveSettings() {
-            state.apiKey = document.getElementById('apiKeyInput').value.trim();
+            const inputKey = document.getElementById('apiKeyInput').value.trim();
+            state.apiKey = inputKey || DEFAULT_API_KEY;
             const newPrompt = document.getElementById('systemPromptInput').value.trim();
             state.systemPrompt = newPrompt || DEFAULT_SYSTEM_PROMPT;
             saveStateToStorage();
@@ -878,7 +872,6 @@
             showToast("Đã lưu cấu hình MinhBot");
         }
 
-        // Hiển thị thông báo Toast nhỏ gọn
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toastNotification');
@@ -890,7 +883,6 @@
             }, 2500);
         }
 
-        // Chống XSS khi chèn văn bản người dùng
         function escapeHtml(unsafe) {
             return unsafe
                 .replace(/&/g, "&amp;")
@@ -902,4 +894,3 @@
     </script>
 </body>
 </html>
-<!--API_KEY: AQ.Ab8RN6J9oli6BDSUvfecgvhp0dPaybmOC0ZUkoQlOUttkv9vFg-->
